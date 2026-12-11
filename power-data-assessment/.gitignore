@@ -1,0 +1,39 @@
+__pycache__/
+*.py[cod]
+*.so
+.Python
+.env
+.venv/
+venv/
+.uv/
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Spark / Delta / Java
+derby.log
+metastore_db/
+spark-warehouse/
+warehouse/
+checkpoints/
+
+# Data lake (never commit actual data)
+data/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb~
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+.vscode/
+*.iml
