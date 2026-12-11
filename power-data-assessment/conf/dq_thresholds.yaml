@@ -1,0 +1,22 @@
+# DQ thresholds — validated against DQThresholds in src/powerdp/config.py
+# Calibrate these against the actual 9-15 Oct 2026 window on Day 1.
+
+thresholds:
+  # Cross-source daily variance (NLDC vs RLDC energy met)
+  cross_source_warn_pct: 3.0       # WARN if abs delta > 3%
+  cross_source_investigate_pct: 10.0  # flag for manual review if > 10%
+
+  # Plausibility (vs trailing history loaded from bronze)
+  plausibility_low_multiplier: 0.5   # WARN if value < 0.5× trailing 28-day median
+  plausibility_high_multiplier: 1.5  # WARN if value > 1.5× trailing 28-day median
+
+  # Peak/energy coherence
+  peak_energy_upper_slack: 1.05   # energy_met ≤ peak_met × 24h × this
+  peak_energy_lower_ratio: 0.40   # energy_met ≥ peak_met × 24h × this
+
+  # RLDC identity check (if RLDC has explicit requirement)
+  rldc_identity_tolerance_mu: 0.5  # abs(rldc_req - nldc_supplied - nldc_shortage) ≤ 0.5 MU
+
+  # Minimum file size to pass magic-byte check
+  min_xls_bytes: 2048
+  min_pdf_bytes: 4096
