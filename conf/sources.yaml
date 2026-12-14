@@ -1,0 +1,60 @@
+# Source registry — validated against SourceConfig in src/powerdp/config.py
+
+sources:
+  NLDC:
+    source_code: NLDC
+    publisher: "Grid Controller of India Ltd (Grid-India), NLDC"
+    report_name: "Daily Power Supply Position Report"
+    priority: 1
+    granularity: daily
+    format: xls_xlsx
+    listing_url: "https://webapi.grid-india.in/api/v1/file"
+    listing_payload_template:
+      _source: GRDW
+      _type: DAILY_PSP_REPORT
+      _fileDate: "{financial_year}"   # e.g. "2026-27"
+      _month: "00"
+    cdn_base_url: "https://webcdn.grid-india.in"
+    licence_note: "No open licence stated on grid-india.in. Samples committed for reproducibility only."
+    lag_median_hours: 10.6
+    lag_p90_hours: 36.7
+
+  WRLDC:
+    source_code: WRLDC
+    publisher: "Western Regional Load Despatch Centre (Grid-India)"
+    report_name: "Daily Power Supply Position — Western Region"
+    priority: 2
+    granularity: daily
+    format: pdf
+    portal_url: "https://wrldc.in/content/2_1_DataDashboard.aspx"
+    region: WR
+    states: [IN-MH, IN-GJ, IN-MP, IN-RJ, IN-CG, IN-GA]
+    licence_note: "Government publication; no explicit open licence."
+    has_requirement_column: null   # to be confirmed on Day 1
+
+  NRLDC:
+    source_code: NRLDC
+    publisher: "Northern Regional Load Despatch Centre (Grid-India)"
+    report_name: "Daily Power Supply Position — Northern Region"
+    priority: 2
+    granularity: daily
+    format: pdf
+    portal_url: "https://nrldc.in"
+    region: NR
+    states: [IN-PB, IN-HR, IN-UP, IN-UK, IN-HP, IN-JK, IN-DL, IN-RJ]
+    licence_note: "Government publication; no explicit open licence."
+    has_requirement_column: null
+
+  SRLDC:
+    source_code: SRLDC
+    publisher: "Southern Regional Load Despatch Centre (Grid-India)"
+    report_name: "Daily Power Supply Position — Southern Region"
+    priority: 2
+    granularity: daily
+    format: pdf
+    portal_url: "https://dailyreport.srldc.in/REPORTINGUI-UAT/"
+    region: SR
+    states: [IN-KL, IN-KA, IN-TN, IN-AP, IN-TS, IN-PY]
+    licence_note: "Government publication; no explicit open licence."
+    has_requirement_column: null
+    access_note: "IP whitelisting implemented per SRPC 243rd OCC (Oct 2026). Public automated access may be blocked; manual download required."

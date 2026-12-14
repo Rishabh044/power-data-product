@@ -1,0 +1,44 @@
+# States in scope — validated against StateCatalog in src/powerdp/config.py
+# aliases: list of raw label strings that appear in source files for this state
+
+states:
+  IN-MH:
+    state_code: IN-MH
+    canonical_name: Maharashtra
+    region: WR
+    rldc: WRLDC
+    is_control_area: true
+    valid_from: "2000-01-01"
+    aliases:
+      NLDC: ["Maharashtra", "MAHARASHTRA", "Mah.", "Mah"]
+      WRLDC: ["Maharashtra", "MAHARASHTRA", "MH"]
+
+  IN-PB:
+    state_code: IN-PB
+    canonical_name: Punjab
+    region: NR
+    rldc: NRLDC
+    is_control_area: true
+    valid_from: "2000-01-01"
+    aliases:
+      NLDC: ["Punjab", "PUNJAB", "Pb.", "Pb"]
+      NRLDC: ["Punjab", "PUNJAB", "PB"]
+
+  IN-KL:
+    state_code: IN-KL
+    canonical_name: Kerala
+    region: SR
+    rldc: SRLDC
+    is_control_area: true
+    valid_from: "2000-01-01"
+    aliases:
+      NLDC: ["Kerala", "KERALA", "Ker.", "Ker"]
+      SRLDC: ["Kerala", "KERALA", "KL"]
+
+# Non-state entities to route to silver.non_state_entity instead of silver.state_daily_observation
+non_state_patterns:
+  - "Railways"
+  - "Bulk Consumer"
+  - "DVC"
+  - "Damodar Valley"
+  - "DNHDDPDCL"      # Dadra & Nagar Haveli + Daman & Diu (pre-merger label)
